@@ -6,18 +6,11 @@ const getPokemon = async (id) => {
   return response.json();
 };
 
-const showAll = async () => {
-  try {
-    const pokemonPromises = await Promise.all([
-      getPokemon(1),
-      getPokemon(4),
-      getPokemon(7),
-    ]);
-    const pokemonNames = pokemonPromises.map((pokemon) => pokemon.name);
-    pokemonNames.forEach((pokemon) => console.log(pokemon));
-  } catch (error) {
-    console.error(error.message);
-  }
+const showAll = () => {
+  Promise.all([getPokemon(1), getPokemon(4), getPokemon(7)])
+    .then((pokemons) => pokemons.map((pokemon) => pokemon.name))
+    .then((pokemonNames) => pokemonNames.forEach((name) => console.log(name)))
+    .catch((error) => console.error(error.message));
 };
 showAll();
 

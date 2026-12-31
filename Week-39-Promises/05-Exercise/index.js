@@ -6,17 +6,10 @@ const getPokemon = async (id) => {
   return response.json();
 };
 
-const showAll = async () => {
-  try {
-    const pokemonPromises = await Promise.any([
-      getPokemon(2),
-      getPokemon(4),
-      getPokemon(7),
-    ]);
-    console.log(pokemonPromises.name);
-  } catch (error) {
-    console.error(error.message);
-  }
+const showFirst = () => {
+  Promise.any([getPokemon(1), getPokemon(4), getPokemon(7)])
+    .then((pokemon) => console.log(pokemon.name))
+    .catch(() => console.error("All requests failed"));
 };
 showAll();
 

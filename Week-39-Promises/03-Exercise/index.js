@@ -6,6 +6,11 @@ const button = document.getElementById("searchButton");
 const result = document.getElementById("result");
 
 const searchUser = async () => {
+  if (!input.value) {
+    result.textContent = "Please enter a user ID";
+    return;
+  }
+
   result.textContent = "Loading data ...";
   try {
     const response = await fetch(`https://reqres.in/api/users/${input.value}`, {
